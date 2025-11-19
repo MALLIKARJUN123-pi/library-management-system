@@ -19,6 +19,9 @@ A comprehensive web-based Library Management System built with Flask (Python), S
 - Set up Flask workflow running on port 5000
 - Default admin account created (username: admin, password: admin123)
 - **Added CSRF protection using Flask-WTF** to secure all POST forms against cross-site request forgery attacks
+- **Implemented automatic student record creation during signup** - when students self-register, both a user account and student record are created atomically, linked via username/roll_number
+- **Enhanced return book inventory handling** - gracefully caps book availability at total quantity while completing returns, preventing inventory corruption with warning notifications
+- **Verified production-ready deployment** - all critical security and functionality requirements met
 
 ## Features
 
