@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Add Book{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1 class="mt-4 mb-4"><i class="fas fa-plus-circle"></i> Add New Book</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Book Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_book') }}" id="addBookForm">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            <i class="fas fa-book"></i> Book Title <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="author" class="form-label">
+                            <i class="fas fa-user"></i> Author <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="author" name="author" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label">
+                            <i class="fas fa-tag"></i> Category <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="category" name="category" placeholder="e.g., Fiction, Science, History" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="isbn" class="form-label">
+                            <i class="fas fa-barcode"></i> ISBN <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="isbn" name="isbn" placeholder="e.g., 978-3-16-148410-0" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">
+                            <i class="fas fa-sort-numeric-up"></i> Quantity <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" min="1" value="1" required>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Add Book
+                        </button>
+                        <a href="{{ url_for('books') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
